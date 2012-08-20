@@ -7,12 +7,12 @@ A major feature of HoneyProxy is the ability to filter requests based on differe
  - **Regular Search**: If you don't supply any modifiers, HoneyProxy will show all flows that contain the given string. This is **case-insensitive**.
  - **Case Sensitive Search:** If your search request starts with an equal sign ( `=filter` ), search is performed **case-sensitive**. 
  - **Inverse Search**: If your search request starts with an exclamation mark ( `!filter` ), all requests that **don't match** the criteria are displayed.
- - **Regular Expressions:** If your search request starts with a tidle sign ( `~param=(foo|bar|[\d]+)` ), your input is treated as a regular expression. You can combine this with the **inverse modifier**. Please note that regular expressions are always **case-sensitive**.
+ - **Regular Expressions:** If your search request starts with a tidle sign ( `~param=(foo|bar|[\d]+)` ), your input is treated as a regular expression. You can combine this with the **inverse modifier** (`!~`). Please note that regular expressions are always **case-sensitive**.
 
 ##Highlighting
 Technically this is identical to searching (with a different treatment of the result). Head over the Search section for details!
 
-##Dump conversation into a directory structure
+##Dump conversations into a directory structure
 
 HoneyProxy can dump all response contents into a directory-like structure. For example if you request example.com/files/foo.zip, 
 foo.zip will be placed in $dumpdir/example.com/files/foo.zip.

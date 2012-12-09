@@ -1,5 +1,12 @@
 To be done: Manual
 
+Whats missing here:
+* Introduction
+* Editor key shortcuts for autoformatting & code completion
+* exposed vars, special flow and traffic keywords.
+* links to dojo docs
+* ...
+
 # Examples
 
 This snippet plots request and response size.

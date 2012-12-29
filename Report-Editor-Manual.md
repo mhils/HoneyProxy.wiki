@@ -1,4 +1,3 @@
-### Introduction
 The _Report Editor_ is HoneyProxys most complex and powerful feature.  
 It allows you to analyze all captured traffic with custom JavaScript code.
 ## User Manual

@@ -34,6 +34,7 @@ The Report Editor basically contains JS code that gets executed when you generat
 <dd>
 	{ <a href="http://backbonejs.org/#Collection">Backbone.Collection</a> } <br>
 	Collection containing all flows (=request+response obj). <br>
+	<b>Take care:</b> You are not working on a copy.<br>
 	<b>Protip:</b> When handling single flows, use "flow" as your variable name.<br>
 	<code>flow.</code> + Ctrl-Space opens auto completion. You can view all attributes this way.
 </dd>

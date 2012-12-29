@@ -1,10 +1,10 @@
-## Introduction
+### Introduction
 The _Report Editor_ is HoneyProxys most complex and powerful feature.  
 It allows you to analyze all captured traffic with custom JavaScript code.
-# User Manual
+## User Manual
 This section covers the basics of Report Generation. If you want to write your own report scripts, check out the [Editor Manual](#wiki-editormanual).
 
-## Quick Start
+### Quick Start
 
 The usage of the Report Generator is pretty much straightforward:
 
@@ -14,66 +14,56 @@ The usage of the Report Generator is pretty much straightforward:
 4. Use the Drop Down on the top right of the Report Editor to select your Report Script.
 5. Click on _Generate Report_. The output should appear on the left.
 
-## Report Gallery
+### Report Gallery
 
 To be done. Please open an issue if you wrote something cool.
 
-# <a id="wiki-editormanual"/>Editor Manual
+## <a id="wiki-editormanual"/>Editor Manual
 
-Whats missing here:
-* Introduction
-* Editor key shortcuts for autoformatting & code completion
-* exposed vars, special flow and traffic keywords.
-* links to dojo docs
-* ...
+The Report Editor basically contains JS code that gets executed when you generate a report. Here's what you need to know:
 
-# Examples
+###JS environment variables
 
-This snippet plots request and response size.
+<dl>
+<dt>outNode</dt>
+<dd>
+	{ HTMLDivElement }<br>
+	Output DOM Node on the left.
+</dd>
 
-    require([
-        "dojo/dom-style",
-        "dojox/charting/Chart",
-        "dojox/charting/themes/Claro",
-        "dojox/charting/plot2d/ClusteredColumns",
-        "dojox/charting/plot2d/Markers",
-        "dojox/charting/axis2d/Default"
-    ], function(domStyle, Chart, theme) {
-        
-        domStyle.set(outNode, {
-            width: "100%",
-            height: "300px"
-          });
-        
-        // Define the data
-        var requestSizes = traffic.map(function(t){return t.request.contentLength});
-        var responseSizes = traffic.map(function(t){return t.response.contentLength});
-     
-        // Create the chart within it's "holding" node
-        var chart = new Chart(outNode,{
-          title: "Request / Response Size"
-        });
-     
-        // Set the theme
-        chart.setTheme(theme);
-     
-        // Add the only/default plot
-        chart.addPlot("default", {
-            type: "ClusteredColumns",
-            markers: true,
-            gap: 5
-        });
-     
-        // Add axes
-        chart.addAxis("x");
-        chart.addAxis("y", { vertical: true, fixLower: "major", fixUpper: "major", max: 5000 });
-     
-        // Add the series of data
-        chart.addSeries("Request Size",requestSizes);
-        chart.addSeries("Response Size",responseSizes);
-        
-     
-        // Render the chart!
-        chart.render();
-     
-    });
+<dt>traffic</dt>
+<dd>
+	{ <a href="http://backbonejs.org/#Collection">Backbone.Collection</a> } <br>
+	Collection containing all flows (=request+response obj). <br>
+	<b>Protip:</b> When handling single flows, use "flow" as your variable name.<br>
+	<code>flow.</code> + Ctrl-Space opens auto completion. You can view all attributes this way.
+</dd>
+
+<dt>require</dt>
+<dd>
+	{ function(deps,func) } <br>
+	<a href="http://dojotoolkit.org/">Dojo Toolkit</a> AMD Loader (1.8)<br>
+	Your report script can require other JS files in the Report Scripts directory. Just use <code>require(["ReportScripts/dep"],...);</code>.
+</dd>
+
+<dt>_</dt>
+<dd>
+	<a href="http://lodash.com/">Lodash</a> JavaScript Library (<a href="http://underscorejs.org/">UnderscoreJS</a> replacement)
+</dd>
+
+<dt>$</dt>
+<dd>
+	<a href="http://jquery.com/">jQuery</a>
+</dd>
+</dl>
+
+### Editor Hotkeys:
+**Ctrl-Space:** Autocomplete  
+**Ctrl-Shift-F:** Autoformat selection  
+**Ctrl-Enter:** Generate Report  
+**Alt-PageDown / Alt-PageUp:** Open to next/previous script  
+
+### Miscellaneous Notes
+* When developing, your browser dev tools are your best friend. HoneyProxy exposes a global <code>HoneyProxy</code> object for playing around. Also look at existing Report Scripts to see what's possible.
+* HoneyProxy is built with the [Dojo Toolkit](http://dojotoolkit.org/) internally. Use it as much as you can. It's great for Charting by the way. Expert Note: Some parts of dojox/* are excluded to make our release smaller. If you think they are useful, open a ticket to get them included in the next release.
+* If you did something cool: Show it! If you have any issues / need help: Don't hesistate to use the GitHub Issue Tracker for this.

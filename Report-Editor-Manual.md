@@ -1,4 +1,24 @@
-To be done: Manual
+## Introduction
+The _Report Editor_ is HoneyProxys most complex and powerful feature. 
+**It allows you to analyze all captured traffic with custom JavaScript code.**
+# User Manual
+This section covers the basics of Report Generation. If you want to write your own analyze scripts, check out the [Editor Manual](#wiki-editormanual).
+
+## Quick Start
+
+The usage of the Report Generator is pretty much straightforward:
+
+1. Capture some traffic (or load some saved flows).
+2. Click on _Generate Report_ in the top navigation.
+3. The Report View is split into two section. On the right, you can edit your current Report Script.
+4. Use the Drop Down on the top right of the Report Editor to select your Report Script.
+5. Click on _Generate Report_. The output should appear on the left.
+
+## Report Gallery
+
+To be done. Please open an issue if you wrote something cool.
+
+# <a id="wiki-editormanual"/>Editor Manual
 
 Whats missing here:
 * Introduction

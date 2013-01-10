@@ -39,6 +39,14 @@ The Report Editor basically contains JS code that gets executed when you generat
 	<code>flow.</code> + Ctrl-Space opens auto completion. You can view all attributes this way.
 </dd>
 
+<dt>detailView</dt>
+<dd>
+	{ Object }<br>
+	The detailView object allows you to show flow details<br>
+	<code>detailView.show(Flow flow)</code> - Show the detail view for the given flow.<br>
+	<code>detailView.hide()</code> - Hide the detail view.<br>
+</dd>
+
 <dt>require</dt>
 <dd>
 	{ function(deps,func) } <br>

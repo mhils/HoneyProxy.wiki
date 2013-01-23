@@ -1,4 +1,8 @@
-This document cover a loose summary of HoneyProxy's features and their documentation. If you feel that something is missing, please add it!
+##Report Editor
+
+![Report Editor Screenshot](http://honeyproxy.org/img/release-dubai-full.png)
+The Report Editor is a complex and powerful feature that allows you to analyze all captured traffic with custom JavaScript code.   
+Read the [Report Editor Manual](https://github.com/mhils/HoneyProxy/wiki/Report-Editor-Manual) for more details.
 
 ##Search
 

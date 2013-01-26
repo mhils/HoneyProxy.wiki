@@ -96,6 +96,10 @@ This is a feature of mitmproxy and documented in the [mitmproxy docs](http://mit
 ##Setting up SSL interception
 This is a feature of mitmproxy and documented in the [mitmproxy docs](http://mitmproxy.org/doc/ssl.html). The default certificate directory for HoneyProxy is `./ca-cert/`.
 
+##Programmatic Access with Python - mitmproxy Scripts
+HoneyProxy has inherited a great Python API from mitmproxy ([docs](http://mitmproxy.org/doc/scripts.html)). You can find a lot of examples in the mitmproxy [repo](https://github.com/cortesi/mitmproxy/tree/master/examples).
+
+
 ##So much more...
 
 If you find a command-line switch that is not documented here, head over to the [**mitmproxy website**](http://mitmproxy.org) for details.

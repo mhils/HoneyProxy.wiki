@@ -2,7 +2,11 @@ Note: The general installations instructions are at http://honeyproxy.org/#quick
 This page only covers some quirks.
 
 ## Install HoneyProxy on older versions of Ubuntu.
-###Update pyOpenSSL to 0.13 or later
+###Make sure that you are using pyOpenSSL 0.13 or later
+<pre>
+>>> import OpenSSL
+>>> print OpenSSL.__version__
+</pre>
 <pre>
 sudo apt-get build-dep python-openssl
 sudo pip install --upgrade pyOpenSSL

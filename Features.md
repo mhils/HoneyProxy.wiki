@@ -64,7 +64,7 @@ Basic Auth User: `honey`<br>
 Basic Auth Pass: `displayed on the command line or specified by --api-auth`
 
 ##Programmatic Access with JavaScript / API
-While HoneyProxy has inherited a great Python API from mitmproxy ([docs](http://mitmproxy.org/doc/scripts.html)), it also provides access to flows via JavaScript. This can be extremly powerful for developers who are interested in extending HoneyProxy or JavaScript hackers who want to run custom queries on a set of flows. For short, HoneyProxy stores all flows in a [Backbone Collection](http://backbonejs.org) (`window.HoneyProxy.traffic`). A flow contains a request object, a response object, an error object and its unique id. For easified access, we have ES5 proxy objects for both request and response directly as attributes of the Flow (e.g. `HoneyProxy.traffic.get(0).request.host`). They are stateless wrappers with ES5 getters for the original model attributes. Sounds complicated, but is really easy - let's go over to the examples:
+While HoneyProxy has inherited a great Python API from mitmproxy ([docs](http://mitmproxy.org/doc/scripting/inlinescripts.html)), it also provides access to flows via JavaScript. This can be extremly powerful for developers who are interested in extending HoneyProxy or JavaScript hackers who want to run custom queries on a set of flows. For short, HoneyProxy stores all flows in a [Backbone Collection](http://backbonejs.org) (`window.HoneyProxy.traffic`). A flow contains a request object, a response object, an error object and its unique id. For easified access, we have ES5 proxy objects for both request and response directly as attributes of the Flow (e.g. `HoneyProxy.traffic.get(0).request.host`). They are stateless wrappers with ES5 getters for the original model attributes. Sounds complicated, but is really easy - let's go over to the examples:
 
 ###Examples
 `HoneyProxy.traffic.get(0);`<br>
@@ -85,13 +85,13 @@ HoneyProxy is build on top of the excellent **mitmproxy**. It provides us with a
 
 ##Anticache
 
-If you want to access request content of a cached file, specify the `--anticache` command line flag. It removes all caching headers from HTTP requests. This is a feature of mitmproxy and documented in the [mitmproxy docs](http://mitmproxy.org/doc/anticache.html).
+If you want to access request content of a cached file, specify the `--anticache` command line flag. It removes all caching headers from HTTP requests. This is a feature of mitmproxy and documented in the [mitmproxy docs](http://mitmproxy.org/doc/features/anticache.html).
 
 ##Transparent Mode
 This is an currently undocumented feature of the latest mitmproxy trunk code, but it's already in HoneyProxy! Just run HoneyProxy with the `-T` switch and add a proper iptables rule. This currently only works on Linux.
 
 ##Replacements
-This is a feature of mitmproxy and documented in the [mitmproxy docs](http://mitmproxy.org/doc/replacements.html).
+This is a feature of mitmproxy and documented in the [mitmproxy docs](http://mitmproxy.org/doc/features/replacements.html).
 
 ##Setting up SSL interception
 This is a feature of mitmproxy and documented in the [mitmproxy docs](http://mitmproxy.org/doc/ssl.html). The default certificate directory for HoneyProxy is `~/mitmproxy/`.

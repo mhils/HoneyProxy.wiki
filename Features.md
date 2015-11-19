@@ -94,7 +94,7 @@ This is an currently undocumented feature of the latest mitmproxy trunk code, bu
 This is a feature of mitmproxy and documented in the [mitmproxy docs](http://mitmproxy.org/doc/features/replacements.html).
 
 ##Setting up SSL interception
-This is a feature of mitmproxy and documented in the [mitmproxy docs](http://mitmproxy.org/doc/ssl.html). The default certificate directory for HoneyProxy is `~/mitmproxy/`.
+This is a feature of mitmproxy and documented in the [mitmproxy docs](http://docs.mitmproxy.org/en/stable/certinstall.html). The default certificate directory for HoneyProxy is `~/mitmproxy/`.
 
 ##Programmatic Access with Python - mitmproxy Scripts
 HoneyProxy has inherited a great Python API from mitmproxy ([docs](http://mitmproxy.org/doc/scripts.html)). You can find a lot of examples in the mitmproxy [repo](https://github.com/cortesi/mitmproxy/tree/master/examples).
